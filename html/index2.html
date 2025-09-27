@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Orso Feeder Control</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background-color: #1e1e2f;
+      color: #f0f0f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 2rem;
+      color: #00bcd4;
+    }
+
+    .video-container {
+      width: 100%;
+      max-width: 720px;
+      background-color: #000;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+      margin-bottom: 30px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .video-container img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+
+
+    .button-panel {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+    }
+
+    .control-button {
+      background-color: #00bcd4;
+      color: white;
+      border: none;
+      padding: 15px 25px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      min-width: 150px;
+    }
+
+    .control-button:hover {
+      background-color: #0097a7;
+    }
+
+    form {
+      display: inline;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Orso's Feeder Control Panel</h1>
+
+<div class="video-container">
+  <img id="placeholder" src="loading.png" alt="Loading stream..." />
+  <!-- MJPEG stream will be added by JS -->
+</div>
+
+
+
+  <div class="button-panel">
+    <form action="dispense1.php" method="post">
+      <button class="control-button" type="submit">Dispense 1</button>
+    </form>
+    <form action="dispense2.php" method="post">
+      <button class="control-button" type="submit">Dispense #2</button>
+    </form>
+    <form action="clear.php" method="post">
+      <button class="control-button" type="submit">Clear Dispensers</button>
+    </form>
+    <form action="callpet.php" method="post">
+      <button class="control-button" type="submit">Call Orso</button>
+    </form>
+  </div>
+
+
+</body>
+</html>
+

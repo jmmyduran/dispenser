@@ -1,0 +1,11 @@
+<?php
+// dispense1.php
+
+// Execute bash script (make sure it has execute permission)
+$output = shell_exec('/usr/bin/sudo /home/jimmy/dispense1.sh 2>&1');
+
+// Redirect back with a status message in the query string
+header('Location: index.php?msg=' . urlencode("$output"));
+exit;
+?>
+
